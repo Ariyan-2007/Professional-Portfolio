@@ -97,7 +97,10 @@ export default function Hero() {
               rel="noopener noreferrer"
               aria-label="Instagram (opens in a new tab)"
               title="Instagram"
-            />
+            >
+              <img src="/images/instagram-qr.svg" width="164" height="164" alt="" />
+              <span>Scan for Instagram</span>
+            </a>
           </div>
         </div>
       </div>

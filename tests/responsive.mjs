@@ -101,6 +101,9 @@ try {
   assert.equal(await barcode.getAttribute("href"), instagram);
   assert.equal(await barcode.getAttribute("target"), "_blank");
   assert.equal(await barcode.getAttribute("title"), "Instagram");
+  const qrImage = barcode.locator("img");
+  await qrImage.evaluate(img => img.decode());
+  assert.equal(await qrImage.getAttribute("src"), "/images/instagram-qr.svg");
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => {
@@ -118,6 +121,9 @@ try {
     assert(await barcode.isVisible(), `Instagram barcode missing at ${width}px`);
     const barcodeBox = await barcode.boundingBox();
     assert(barcodeBox.width >= 44 && barcodeBox.height >= 44, "Instagram barcode must be tap-sized");
+    const qrBox = await qrImage.boundingBox();
+    assert(qrBox.width >= 120 && qrBox.height >= 120, "Instagram QR must be large enough to scan");
+    assert(Math.abs(qrBox.width - qrBox.height) <= 1, "QR image must be square");
     await checkSpacing(page, `${width}px modern spacing`);
     await disableFlexGap(page);
     await checkOverflow(page, `${width}px without Flexbox gap`);
