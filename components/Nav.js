@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import VisitCounter from "./VisitCounter";
 
 const LINKS = [
@@ -14,18 +14,29 @@ const LINKS = [
 
 export default function Nav() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
 
   useEffect(() => {
     if (!menuOpen) return;
     const onKeyDown = (e) => {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
     };
+    const desktop = window.matchMedia("(min-width: 1101px)");
+    const closeOnDesktop = (e) => { if (e.matches) setMenuOpen(false); };
     document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => {
+      document.removeEventListener("keydown", onKeyDown);
+      desktop.removeEventListener("change", closeOnDesktop);
+    };
   }, [menuOpen]);
 
   return (
     <header className="nav">
+      <nav aria-label="Main navigation">
       <div className="container nav__row">
         <a href="#top" className="nav__mark">
           <span className="nav__mark-code" aria-hidden="true">AJ</span>
@@ -46,6 +57,7 @@ export default function Nav() {
         </div>
 
         <button
+          ref={menuButton}
           type="button"
           className="nav__burger"
           aria-label={menuOpen ? "Close menu" : "Open menu"}
@@ -59,6 +71,7 @@ export default function Nav() {
 
       <div
         id="nav-panel"
+        hidden={!menuOpen}
         className={`nav__panel${menuOpen ? " nav__panel--open" : ""}`}
       >
         <div className="nav__panel-links">
@@ -81,6 +94,7 @@ export default function Nav() {
           <VisitCounter compact />
         </div>
       </div>
+      </nav>
     </header>
   );
 }

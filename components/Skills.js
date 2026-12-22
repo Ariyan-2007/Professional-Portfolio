@@ -1,15 +1,6 @@
 import skills from "../data/skills.json";
 
 export default function Skills() {
-  // On the mobile swipe rail, the category with the most items renders as
-  // the tallest card and ends up alone in its column with empty space
-  // below it — flag it so it can grow to fill that column exactly instead
-  // of stopping short of the container's height (see .skills__group--fill).
-  const tallestCategory = skills.reduce(
-    (max, group) => (group.items.length > max.items.length ? group : max),
-    skills[0]
-  ).category;
-
   return (
     <section id="skills">
       <div className="container">
@@ -22,9 +13,7 @@ export default function Skills() {
         <div className="skills__grid">
           {skills.map((group) => (
             <div
-              className={`skills__group${
-                group.category === tallestCategory ? " skills__group--fill" : ""
-              }`}
+              className="skills__group"
               key={group.category}
             >
               <h3 className="skills__group-title">{group.category}</h3>

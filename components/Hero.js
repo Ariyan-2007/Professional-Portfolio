@@ -28,12 +28,14 @@ export default function Hero() {
                 <h1 className="pass__name">{profile.name}</h1>
                 <span className="pass__role">{profile.roleLine}</span>
               </div>
-              <div className="pass__photo pass__photo--intro" aria-hidden="true">
+              <div className="pass__photo pass__photo--intro">
                 <MediaImage
                   src="/images/profile.jpg"
-                  alt=""
-                  width={104}
-                  height={139}
+                  alt={profile.name}
+                  width={300}
+                  height={400}
+                  sizes="(max-width: 720px) 104px, 180px"
+                  fetchPriority="high"
                   className="pass__photo-image"
                   loading="eager"
                 />
@@ -73,17 +75,6 @@ export default function Hero() {
 
           <div className="pass__stub">
             <span className="pass__perf" aria-hidden="true" />
-            <div className="pass__photo pass__photo--stub">
-              <MediaImage
-                src="/images/profile.jpg"
-                alt={profile.name}
-                width={300}
-                height={400}
-                className="pass__photo-image"
-                loading="eager"
-              />
-            </div>
-
             <div className="pass__seat">
               <div className="pass__seat-row">
                 <span>Based in</span>

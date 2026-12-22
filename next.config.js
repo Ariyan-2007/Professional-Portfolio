@@ -1,7 +1,6 @@
 /** @type {import('next').NextConfig} */
 
-// Lets next/image accept the CDN as an external image source if
-// `images.unoptimized` is ever turned off later.
+// CDN images are served directly; bundled raster images use Next optimization.
 function mediaRemotePatterns() {
   const base = process.env.NEXT_PUBLIC_MEDIA_BASE_URL;
   if (!base) return [];
@@ -19,7 +18,9 @@ const nextConfig = {
   // everything else on the site still renders to static HTML at build time.
   reactStrictMode: true,
   images: {
-    unoptimized: true,
+    formats: ["image/webp"],
+    deviceSizes: [320, 480, 640, 768, 1024, 1280, 1920],
+    imageSizes: [64, 96, 128, 180, 256],
     remotePatterns: mediaRemotePatterns(),
   },
 };

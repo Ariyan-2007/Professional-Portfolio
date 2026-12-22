@@ -9,9 +9,9 @@ let visitPromise = null;
 function recordVisitOnce() {
   if (!visitPromise) {
     visitPromise = fetch("/api/visit", { method: "POST", cache: "no-store" })
-      .then((response) => response.json())
-      .then((data) => (Number.isFinite(data?.count) ? data.count : 0))
-      .catch(() => 0);
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => (Number.isFinite(data?.count) ? data.count : null))
+      .catch(() => null);
   }
   return visitPromise;
 }

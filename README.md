@@ -1,7 +1,7 @@
 # Ariyan Jahangir — Portfolio
 
 A single-page Next.js portfolio, styled as a boarding pass / departure board
-(fitting, given the airline-API work). Fully static, fast, SEO-ready.
+(fitting, given the airline-API work). Statically rendered portfolio with a small server-side visit counter, optimized images and SEO metadata.
 
 ## Quick start
 
@@ -30,28 +30,15 @@ No build step is needed to see JSON changes — `npm run dev` hot-reloads them.
 
 ## Adding your photo
 
-The "Photo placeholder" box in the hero (the boarding-pass stub) is a plain
-styled `<div>` so there's zero broken-image risk until you add a real photo.
-
-1. Drop your image at `public/images/profile.jpg`
-2. In `components/Hero.js`, replace the placeholder `<div className="pass__photo">...</div>`
-   with:
-   ```jsx
-   import Image from "next/image";
-   // ...
-   <Image src="/images/profile.jpg" alt={profile.name} width={400} height={533} style={{ borderRadius: 10, objectFit: "cover" }} />
-   ```
+Replace `public/images/profile.jpg` with a portrait-oriented image. Next.js serves
+appropriately sized WebP variants on supported browsers. If the portrait dimensions
+change, update the Open Graph dimensions in `app/layout.js`.
 
 ## Things to double-check before you publish
 
-- **Domain**: `https://ariyanjahangir.dev` is a placeholder used in
-  `app/layout.js`, `app/sitemap.js`, and `app/robots.js` for canonical URLs,
-  Open Graph tags, and the JSON-LD schema. Replace it everywhere with your
-  real domain once you have one.
-- **Social links**: `data/profile.json` has best-guess LinkedIn/GitHub URLs
-  inferred from the icon row on your resume (no explicit URLs were given on
-  the PDF). Double-check `linkedin.com/in/ariyan-jahangir` and
-  `github.com/Ariyan-2007` actually resolve to your profiles, and fix if not.
+- **Domain**: the current canonical domain is `https://www.ariyan.app`.
+  Update the metadata, sitemap and robots configuration if it changes.
+- **Social links**: verify the links in `data/profile.json` before publishing.
 - **References' contact info**: your resume lists your references' personal
   emails/phones. I left those off the public site by default — publishing a
   third party's personal contact info on an indexed, public web page isn't
@@ -65,40 +52,36 @@ styled `<div>` so there's zero broken-image risk until you add a real photo.
 
 ## Build & deploy
 
-This is configured for fully static export (`output: 'export'` in
-`next.config.js`) — no Node server required at runtime, which keeps it fast
-and lets you host it anywhere static (Vercel, Netlify, GitHub Pages,
-Cloudflare Pages, S3, etc.).
+The main page is prerendered at build time, but the Next.js server is required
+for the `/api/visit` endpoint and image optimization. Deploy as a Next.js
+application (for example on Vercel), not as an exported `/out` directory.
 
 ```bash
+npm ci
 npm run build
-# static site is generated into /out
+npm start
 ```
 
-Deploy the contents of `/out` to your host of choice. On Vercel/Netlify you
-can also just point them at the repo — they detect Next.js automatically and
-will run `next build` for you.
+The visit counter is optional and uses the existing `KV_REST_API_URL`,
+`KV_REST_API_TOKEN`, and `VISIT_HASH_SECRET` environment variables.
+Set a strong server-only secret in production. If the counter is unavailable,
+the UI shows a dash rather than reporting a false zero.
 
-## What's already handled
+`NEXT_PUBLIC_MEDIA_BASE_URL` optionally directs images to a CDN; failed image
+requests fall back to the bundled files. Resume downloads use the local
+same-origin PDF to guarantee download behavior without background CDN probes.
 
-- **SEO**: per-page metadata, Open Graph + Twitter cards, canonical URL,
-  `sitemap.xml` and `robots.txt` (auto-generated from `app/sitemap.js` /
-  `app/robots.js`), and a JSON-LD `Person` schema in `app/layout.js` for rich
-  results.
-- **Performance**: fully static HTML/CSS/JS, self-hosted fonts (no
-  render-blocking request to Google Fonts), no UI framework/library weight —
-  total page payload is roughly 1.4 MB including fonts, and there's no
-  client-side data fetching.
-- **Responsive**: every section has a mobile layout (the departure-board
-  table collapses into stacked cards under 880px; the boarding pass stacks
-  vertically under 720px).
-- **Accessibility**: visible focus states, `prefers-reduced-motion` respected
-  (the "boarding now" pulse dot turns static), semantic heading structure.
+## Responsive regression tests
 
-## A note on dependencies
+With the production server running:
 
-`npm audit` will flag a moderate-severity PostCSS issue — it's a transitive
-dev-dependency of Next.js itself (not something this project can patch
-directly), relates to stringifying untrusted CSS, and doesn't apply to a
-static site like this with no user-supplied CSS. Worth re-checking after
-your next `npm install` in case Next.js has bumped it upstream.
+```bash
+npx playwright install chromium firefox webkit
+npm run test:responsive
+BROWSER=firefox npm run test:responsive
+BROWSER=webkit npm run test:responsive
+```
+
+The tests cover 27 widths from 240px to 3840px, mobile/landscape layouts,
+menu accessibility, project tabs, image loading, reduced motion and resume
+download. Set `PORTFOLIO_URL` to test another running instance.

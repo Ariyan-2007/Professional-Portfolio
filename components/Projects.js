@@ -1,12 +1,28 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import projects from "../data/projects.json";
 import MediaImage from "./MediaImage";
 
 export default function Projects() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const active = projects[activeIndex];
+  const tabs = useRef([]);
+  function handleTabKey(event, index) {
+    const last = projects.length - 1;
+    let next;
+    switch (event.key) {
+      case "ArrowRight":
+      case "ArrowDown": next = index === last ? 0 : index + 1; break;
+      case "ArrowLeft":
+      case "ArrowUp": next = index === 0 ? last : index - 1; break;
+      case "Home": next = 0; break;
+      case "End": next = last; break;
+      default: return;
+    }
+    event.preventDefault();
+    setActiveIndex(next);
+    tabs.current[next]?.focus();
+  }
 
   return (
     <section id="projects">
@@ -26,7 +42,12 @@ export default function Projects() {
                   key={project.title}
                   type="button"
                   role="tab"
+                  id={`project-tab-${index}`}
+                  aria-controls={`project-panel-${index}`}
                   aria-selected={isActive}
+                  tabIndex={isActive ? 0 : -1}
+                  ref={(element) => { tabs.current[index] = element; }}
+                  onKeyDown={(event) => handleTabKey(event, index)}
                   aria-label={project.title}
                   className={`projects-rail__item${
                     isActive ? " projects-rail__item--active" : ""
@@ -47,12 +68,21 @@ export default function Projects() {
             })}
           </div>
 
-          <div className="project-detail" key={active.title}>
+          {projects.map((active, index) => (
+          <div
+            className="project-detail"
+            key={active.title}
+            id={`project-panel-${index}`}
+            role="tabpanel"
+            aria-labelledby={`project-tab-${index}`}
+            tabIndex={0}
+            hidden={index !== activeIndex}
+          >
             <div className="project-detail__header">
               <span className="project-detail__logo">
                 <MediaImage
                   src={active.preview}
-                  alt={active.title}
+                  alt=""
                   fill
                   sizes="48px"
                   className="project-detail__image"
@@ -82,6 +112,7 @@ export default function Projects() {
               </a>
             )}
           </div>
+          ))}
         </div>
       </div>
     </section>

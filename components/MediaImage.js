@@ -4,38 +4,35 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { resolveMediaUrl, localMediaUrl } from "../lib/media";
 
-// A stalled/unreachable host (e.g. DNS resolves but nothing answers) never
-// fires the <img> error event on its own — this timeout is what makes that
-// case fall back too, not just a fast 404/connection-refused.
 const CDN_TIMEOUT_MS = 4000;
 
-// Drop-in replacement for next/image that resolves `src` through the CDN
-// and silently swaps to the local /public copy if the CDN request fails
-// or doesn't finish loading within CDN_TIMEOUT_MS.
 export default function MediaImage({ src, ...props }) {
   const fallbackSrc = localMediaUrl(src);
-  const [currentSrc, setCurrentSrc] = useState(() => resolveMediaUrl(src));
-  const settledRef = useRef(false);
+  const [failedSource, setFailedSource] = useState(null);
+  const remoteSrc = resolveMediaUrl(src);
+  const currentSrc = failedSource === remoteSrc ? fallbackSrc : remoteSrc;
+  const imageRef = useRef(null);
 
+  // Avoid starting a CDN timeout for a lazy image that hasn't been requested.
+  // An eager image may already be loaded by the time hydration completes.
   useEffect(() => {
-    settledRef.current = false;
-    if (currentSrc === fallbackSrc) return undefined;
+    if (currentSrc === fallbackSrc || props.loading !== "eager") return;
+    const image = imageRef.current;
+    if (image?.complete && image.naturalWidth > 0) return;
     const timer = setTimeout(() => {
-      if (!settledRef.current) setCurrentSrc(fallbackSrc);
+      if (!image?.complete || !image.naturalWidth) setFailedSource(remoteSrc);
     }, CDN_TIMEOUT_MS);
     return () => clearTimeout(timer);
-  }, [currentSrc, fallbackSrc]);
+  }, [currentSrc, fallbackSrc, remoteSrc, props.loading]);
 
   return (
     <Image
       {...props}
+      ref={imageRef}
       src={currentSrc}
-      onLoad={() => {
-        settledRef.current = true;
-      }}
+      unoptimized={/^https?:\/\//i.test(currentSrc) || /\.svg(?:\?|$)/i.test(currentSrc)}
       onError={() => {
-        settledRef.current = true;
-        if (currentSrc !== fallbackSrc) setCurrentSrc(fallbackSrc);
+        if (currentSrc !== fallbackSrc) setFailedSource(remoteSrc);
       }}
     />
   );
