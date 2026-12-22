@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { NextResponse } from "next/server";
 import { adminConfigured, adminOrigin, isAuthenticated, signIn, signOut } from "../../../lib/admin-auth";
 import { query } from "../../../lib/content-db";
+import { isTrustedAdminOrigin, isJsonRequest } from "../../../lib/admin-origin.mjs";
 import { playlistLink } from "../../../lib/playlist";
 
 export const dynamic = "force-dynamic";
@@ -42,7 +43,7 @@ export async function GET() {
 }
 
 export async function POST(request) {
-  if (request.headers.get("origin") !== adminOrigin() || !request.headers.get("content-type")?.startsWith("application/json")) return reply({ error: "Invalid request origin or content type." }, 403);
+  if (!isTrustedAdminOrigin(request.headers.get("origin"), adminOrigin()) || !isJsonRequest(request.headers.get("content-type"))) return reply({ error: "Invalid request origin or content type." }, 403);
   if (!adminConfigured()) return reply({ error: "Admin is not configured." }, 503);
   let input;
   try { input = await readInput(request); } catch { return reply({ error: "Invalid or oversized request." }, 400); }
