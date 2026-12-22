@@ -4,7 +4,7 @@ export default function robots() {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      allow: "/", disallow: ["/admin", "/api/admin"],
     },
     host: "https://www.ariyan.app",
     sitemap: "https://www.ariyan.app/sitemap.xml",

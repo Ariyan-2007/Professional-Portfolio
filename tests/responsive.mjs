@@ -8,7 +8,7 @@ assert(browserType, "BROWSER must be chromium, firefox or webkit");
 const browser = await browserType.launch({
   ...(process.env.BROWSER_EXECUTABLE ? { executablePath: process.env.BROWSER_EXECUTABLE } : {}),
 });
-const widths = [240, 280, 320, 360, 375, 390, 412, 540, 600, 700, 720, 721, 760, 761, 768, 820, 880, 960, 961, 1024, 1100, 1101, 1280, 1440, 1920, 2560, 3840];
+const widths = [240, 280, 320, 360, 375, 390, 412, 540, 600, 700, 720, 721, 760, 761, 768, 820, 880, 960, 961, 1024, 1100, 1101, 1279, 1280, 1281, 1440, 1920, 2560, 3840];
 
 async function checkOverflow(page, label) {
   const dimensions = await page.evaluate(() => ({
@@ -101,7 +101,7 @@ try {
     await disableFlexGap(page);
     await checkOverflow(page, `${width}px without Flexbox gap`);
     await checkSpacing(page, `${width}px without Flexbox gap`);
-    if (width <= 1100) {
+    if (width <= 1280) {
       const button = page.getByRole("button", { name: "Open menu" });
       await button.click();
       await page.locator("#nav-panel").waitFor({ state: "visible" });

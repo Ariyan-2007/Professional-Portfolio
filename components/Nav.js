@@ -12,7 +12,9 @@ const LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-export default function Nav() {
+export default function Nav({ secondary = false }) {
+  const links = secondary ? [{ href: "/", label: "Portfolio" }, { href: "/blog", label: "Blog" }, { href: "/playlist", label: "Playlist" }, { href: "/#contact", label: "Contact" }] : [...LINKS.slice(0,-1), { href: "/blog", label: "Blog" }, { href: "/playlist", label: "Playlist" }, LINKS[LINKS.length - 1]];
+  const contactHref = secondary ? "/#contact" : "#contact";
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
 
@@ -24,7 +26,7 @@ export default function Nav() {
         menuButton.current?.focus();
       }
     };
-    const desktop = window.matchMedia("(min-width: 1101px)");
+    const desktop = window.matchMedia("(min-width: 1281px)");
     const closeOnDesktop = (e) => { if (e.matches) setMenuOpen(false); };
     document.addEventListener("keydown", onKeyDown);
     if (desktop.addEventListener) desktop.addEventListener("change", closeOnDesktop);
@@ -40,13 +42,13 @@ export default function Nav() {
     <header className="nav">
       <nav aria-label="Main navigation">
       <div className="container nav__row">
-        <a href="#top" className="nav__mark">
+        <a href={secondary ? "/" : "#top"} className="nav__mark">
           <span className="nav__mark-code" aria-hidden="true">AJ</span>
           <span className="nav__mark-name">Ariyan Jahangir</span>
         </a>
 
         <ul className="nav__links">
-          {LINKS.filter((l) => l.href !== "#contact").map((link) => (
+          {links.filter((l) => l.href !== contactHref).map((link) => (
             <li key={link.href}>
               <a href={link.href}>{link.label}</a>
             </li>
@@ -55,7 +57,7 @@ export default function Nav() {
 
         <div className="nav__utility">
           <VisitCounter />
-          <a href="#contact" className="nav__cta">Get in touch</a>
+          <a href={contactHref} className="nav__cta">Get in touch</a>
         </div>
 
         <button
@@ -77,12 +79,12 @@ export default function Nav() {
         className={`nav__panel${menuOpen ? " nav__panel--open" : ""}`}
       >
         <div className="nav__panel-links">
-          {LINKS.map((link) => (
+          {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               className={
-                link.href === "#contact"
+                link.href === contactHref
                   ? "nav__panel-link nav__panel-link--cta"
                   : "nav__panel-link"
               }

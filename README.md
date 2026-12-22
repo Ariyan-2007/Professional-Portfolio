@@ -82,6 +82,51 @@ BROWSER=firefox npm run test:responsive
 BROWSER=webkit npm run test:responsive
 ```
 
-The tests cover 27 widths from 240px to 3840px, mobile/landscape layouts,
+The tests cover 29 widths from 240px to 3840px, mobile/landscape layouts,
 menu accessibility, project tabs, image loading, reduced motion and resume
 download. Set `PORTFOLIO_URL` to test another running instance.
+
+## Blog, playlist and private admin
+
+- Public pages: `/blog` and `/playlist`. Posts and playlists are published from `/admin`.
+- The existing portfolio still uses the JSON files in `data/`; new editorial content and admin sessions use a separate Cloudflare D1 database. No content is written to the deployment filesystem.
+- Blog entries support Markdown (headings, lists, code, tables and links), drafts, previews, categories, tags, search and stable article links. Music entries support Spotify, YouTube/YouTube Music and Apple Music links; external players load only on request.
+
+### One-time production setup
+
+1. In Cloudflare, create a D1 database named `portfolio-content`. Execute the SQL in [migrations/001-content.sql](migrations/001-content.sql) in the D1 console.
+2. Create a Cloudflare API token with **Account → D1 → Edit (Write)** restricted to your account. Copy the account ID and database ID from the D1 dashboard. Never commit the token or paste it into chat.
+3. On your own computer, generate a password hash without placing the password in the command line:
+
+   ```bash
+   read -rs -p 'New admin password: ' password; echo
+   printf '%s' "$password" | node scripts/hash-admin-password.mjs
+   unset password
+   ```
+
+   Use a unique password of at least 16 characters. The command is for Bash; on macOS run `bash` first if using zsh.
+4. Add these **server-only** environment variables in your hosting dashboard (Production, and any preview you specifically want enabled):
+
+   | Name | Value |
+   |---|---|
+   | `CLOUDFLARE_ACCOUNT_ID` | Your Cloudflare account ID |
+   | `CLOUDFLARE_D1_DATABASE_ID` | The new D1 database UUID |
+   | `CLOUDFLARE_D1_API_TOKEN` | Restricted D1 API token |
+   | `ADMIN_PASSWORD_HASH` | Entire generated scrypt hash, starting with `scrypt$` |
+   | `ADMIN_ORIGIN` | `https://www.ariyan.app` (exact origin, no trailing slash) |
+
+5. Redeploy. Open `https://www.ariyan.app/admin` and sign in. No default password or public account registration exists. The admin refuses requests without the required environment variables, rejects cross-origin mutations, limits login attempts to 15 per 15-minute window, hashes session tokens in D1, uses secure HttpOnly cookies and expires sessions after 8 hours. To revoke all sessions, execute `DELETE FROM admin_sessions;` in D1.
+
+### Integration testing
+
+The content integration test uses a disposable SQLite fixture (Node 22+) that emulates the D1 query response; it does not contact Cloudflare or use production credentials. Run the build, then start a test server:
+
+```bash
+npm run build
+ADMIN_PASSWORD_HASH="$(printf '%s' 'test-only-password-1234' | node scripts/hash-admin-password.mjs)" \
+ADMIN_ORIGIN=http://127.0.0.1:3105 CLOUDFLARE_ACCOUNT_ID=test-account \
+CLOUDFLARE_D1_DATABASE_ID=test-db CLOUDFLARE_D1_API_TOKEN=test-only \
+NODE_OPTIONS="--import=$(pwd)/tests/mock-d1.mjs" npm start -- --hostname 127.0.0.1 --port 3105
+```
+
+In a different terminal run `npm run test:content`. Never use the fixture or test password in production. Actual Cloudflare integration requires the production configuration above.
