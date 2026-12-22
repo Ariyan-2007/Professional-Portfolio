@@ -26,7 +26,7 @@ export default function Nav({ secondary = false }) {
         menuButton.current?.focus();
       }
     };
-    const desktop = window.matchMedia("(min-width: 1281px)");
+    const desktop = window.matchMedia("(min-width: 1101px)");
     const closeOnDesktop = (e) => { if (e.matches) setMenuOpen(false); };
     document.addEventListener("keydown", onKeyDown);
     if (desktop.addEventListener) desktop.addEventListener("change", closeOnDesktop);

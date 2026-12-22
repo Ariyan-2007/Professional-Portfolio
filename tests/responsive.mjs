@@ -24,6 +24,8 @@ async function checkSpacing(page, label) {
   const problems = await page.evaluate(() => {
     const checks = [
       [".nav__mark", 8],
+      [".nav__links", 11],
+      [".nav__utility", 9],
       [".pass__quick-proof", 6],
       [".pass__shortcuts", 8],
       [".skills__grid", 10],
@@ -112,7 +114,8 @@ try {
     await disableFlexGap(page);
     await checkOverflow(page, `${width}px without Flexbox gap`);
     await checkSpacing(page, `${width}px without Flexbox gap`);
-    if (width <= 1280) {
+    if (width <= 1100) {
+      assert(!(await page.locator(".nav__links").isVisible()), "Mobile links must be collapsed");
       const button = page.getByRole("button", { name: "Open menu" });
       await button.click();
       await page.locator("#nav-panel").waitFor({ state: "visible" });
@@ -120,6 +123,11 @@ try {
       await page.keyboard.press("Escape");
       await page.locator("#nav-panel").waitFor({ state: "hidden" });
       assert(await button.evaluate(el => el === document.activeElement), "Escape should restore menu focus");
+    } else {
+      assert(await page.locator(".nav__links").isVisible(), `Original desktop navigation missing at ${width}px`);
+      assert(await page.locator(".nav__utility").isVisible(), "Visit counter and contact button must be visible");
+      assert(!(await page.locator(".nav__burger").isVisible()), "Desktop navigation should not show the mobile menu");
+      assert.deepEqual(await page.locator(".nav__links a").allTextContents(), ["Experience", "Skills", "Education", "Projects", "Publications"]);
     }
   }
   for (const [width, height] of [[320, 568], [390, 844], [844, 390], [1024, 600]]) {
