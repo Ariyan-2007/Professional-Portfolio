@@ -90,7 +90,14 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="pass__barcode" aria-hidden="true" />
+            <a
+              className="pass__barcode"
+              href="https://www.instagram.com/ariyan_t_survivor/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram (opens in a new tab)"
+              title="Instagram"
+            />
           </div>
         </div>
       </div>
