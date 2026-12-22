@@ -27,10 +27,12 @@ export default function Nav() {
     const desktop = window.matchMedia("(min-width: 1101px)");
     const closeOnDesktop = (e) => { if (e.matches) setMenuOpen(false); };
     document.addEventListener("keydown", onKeyDown);
-    desktop.addEventListener("change", closeOnDesktop);
+    if (desktop.addEventListener) desktop.addEventListener("change", closeOnDesktop);
+    else desktop.addListener(closeOnDesktop);
     return () => {
       document.removeEventListener("keydown", onKeyDown);
-      desktop.removeEventListener("change", closeOnDesktop);
+      if (desktop.removeEventListener) desktop.removeEventListener("change", closeOnDesktop);
+      else desktop.removeListener(closeOnDesktop);
     };
   }, [menuOpen]);
 
@@ -40,7 +42,7 @@ export default function Nav() {
       <div className="container nav__row">
         <a href="#top" className="nav__mark">
           <span className="nav__mark-code" aria-hidden="true">AJ</span>
-          Ariyan Jahangir
+          <span className="nav__mark-name">Ariyan Jahangir</span>
         </a>
 
         <ul className="nav__links">

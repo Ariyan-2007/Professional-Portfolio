@@ -18,6 +18,66 @@ async function checkOverflow(page, label) {
   assert(dimensions.page <= dimensions.viewport + 1, `${label} overflows: ${JSON.stringify(dimensions)}`);
 }
 
+// Check actual rendered distances, not merely page scrollWidth. This catches
+// old browsers that implement grid gap but silently ignore gap on Flexbox.
+async function checkSpacing(page, label) {
+  const problems = await page.evaluate(() => {
+    const checks = [
+      [".nav__mark", 8],
+      [".pass__quick-proof", 6],
+      [".skills__grid", 10],
+      [".skills__tags", 6],
+      [".pubs", 12],
+      [".pub__header", 6],
+      [".project-detail__header", 12],
+      [".projects-rail", 8],
+      [".flightlog__head", 6],
+      [".rank", 1],
+      [".mobile-cta", 8],
+      [".stub-grid", 14],
+    ];
+    if (innerWidth <= 960) {
+      checks.push([".board__list", 12], [".board__header", 12], [".board__meta", 4], [".board__row", 6]);
+    }
+    const issues = [];
+    for (const [selector, minimum] of checks) {
+      for (const element of document.querySelectorAll(selector)) {
+        const children = [...element.children]
+          .map(child => child.getBoundingClientRect())
+          .filter(rect => rect.width > 0 && rect.height > 0);
+        for (let i = 0; i < children.length; i++) {
+          for (let j = i + 1; j < children.length; j++) {
+            const a = children[i], b = children[j];
+            const horizontal = Math.max(b.left - a.right, a.left - b.right);
+            const vertical = Math.max(b.top - a.bottom, a.top - b.bottom);
+            if (Math.max(horizontal, vertical) < minimum - 0.75) {
+              issues.push({ selector, horizontal, vertical, minimum });
+            }
+          }
+        }
+      }
+    }
+    return issues;
+  });
+  assert.deepEqual(problems, [], `${label}: elements collide or have insufficient spacing`);
+}
+
+async function disableFlexGap(page) {
+  // Simulate lack of Flexbox gap support without altering CSS Grid.
+  await page.evaluate(() => {
+    for (const element of document.querySelectorAll("*")) {
+      if (element.dataset.gapSimulation === "true") {
+        element.style.removeProperty("gap");
+        delete element.dataset.gapSimulation;
+      }
+      if (["flex", "inline-flex"].includes(getComputedStyle(element).display)) {
+        element.style.setProperty("gap", "0px", "important");
+        element.dataset.gapSimulation = "true";
+      }
+    }
+  });
+}
+
 try {
   const page = await browser.newPage({ viewport: { width: 320, height: 900 } });
   const errors = [];
@@ -30,7 +90,17 @@ try {
   await page.locator(".nav__flight-value").waitFor({ state: "attached" });
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
+    await page.evaluate(() => {
+      for (const element of document.querySelectorAll("[data-gap-simulation]")) {
+        element.style.removeProperty("gap");
+        delete element.dataset.gapSimulation;
+      }
+    });
     await checkOverflow(page, `${width}px`);
+    await checkSpacing(page, `${width}px modern spacing`);
+    await disableFlexGap(page);
+    await checkOverflow(page, `${width}px without Flexbox gap`);
+    await checkSpacing(page, `${width}px without Flexbox gap`);
     if (width <= 1100) {
       const button = page.getByRole("button", { name: "Open menu" });
       await button.click();
@@ -66,7 +136,7 @@ try {
   assert(response.ok(), "Resume must be downloadable");
   assert.equal(response.headers()["content-type"].split(";")[0], "application/pdf");
   assert.deepEqual(errors, [], "No uncaught client errors");
-  console.log(`PASS: ${engine}, ${widths.length} widths, four device orientations/sizes, menu, tabs, reduced motion, portrait and resume.`);
+  console.log(`PASS: ${engine}, ${widths.length} widths, modern and simulated legacy Flexbox spacing, four device orientations/sizes, menu, tabs, reduced motion, portrait and resume.`);
 } finally {
   await browser.close();
 }

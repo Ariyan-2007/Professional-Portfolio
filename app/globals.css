@@ -101,6 +101,8 @@ button:focus-visible {
   width: 100%;
   max-width: var(--container);
   margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
   padding-left: max(var(--edge), env(safe-area-inset-left, 0px));
   padding-right: max(var(--edge), env(safe-area-inset-right, 0px));
 }
@@ -113,13 +115,14 @@ button:focus-visible {
   color: var(--amber);
   display: flex;
   align-items: center;
-  gap: 8px;
   margin: 0 0 14px;
 }
 
 .eyebrow::before {
   content: "";
   width: 18px;
+  flex: 0 0 18px;
+  margin-right: 8px;
   height: 1px;
   background: var(--amber-dim);
 }
@@ -127,6 +130,7 @@ button:focus-visible {
 .section-title {
   font-family: var(--font-display);
   font-weight: 700;
+  font-size: 26px;
   font-size: clamp(26px, 3.4vw, 36px);
   margin: 0 0 8px;
   color: var(--ink-text);
@@ -141,6 +145,7 @@ button:focus-visible {
 }
 
 section {
+  padding: 56px 0;
   padding: clamp(56px, 9vw, 100px) 0;
 }
 
@@ -154,7 +159,7 @@ section {
   padding-top: env(safe-area-inset-top, 0px);
   z-index: 50;
   backdrop-filter: blur(10px);
-  background: rgba(10, 14, 22, 0.78);
+  background: rgba(10, 14, 22, 0.96);
   border-bottom: 1px solid var(--ink-line);
 }
 
@@ -162,7 +167,6 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
   min-height: 64px;
   padding-top: 8px;
   padding-bottom: 8px;
@@ -171,7 +175,7 @@ section {
 .nav__mark {
   display: flex;
   align-items: center;
-  gap: 10px;
+  margin-right: 12px;
   font-family: var(--font-mono);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -185,6 +189,7 @@ section {
   align-items: center;
   justify-content: center;
   flex: 0 0 32px;
+  margin-right: 10px;
   width: 32px;
   height: 32px;
   border: 1px solid var(--amber-dim);
@@ -195,23 +200,20 @@ section {
 
 .nav__links {
   display: flex;
-  gap: clamp(12px, 1.6vw, 22px);
   list-style: none;
-  margin: 0;
+  margin: 0 12px 0 0;
   padding: 0;
 }
 
 .nav__utility {
   display: flex;
   align-items: center;
-  gap: 10px;
   margin-left: auto;
 }
 
 .nav__flight {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   padding: 7px 10px;
   border: 1px solid rgba(255, 179, 0, 0.24);
   border-radius: 999px;
@@ -228,6 +230,7 @@ section {
 }
 
 .nav__flight-value {
+  margin-left: 10px;
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
@@ -251,7 +254,6 @@ section {
 .nav__cta {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.06em;
@@ -295,6 +297,7 @@ section {
 .nav__panel-links {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  grid-gap: 8px;
   gap: 8px;
 }
 
@@ -386,6 +389,7 @@ section {
    ============================================================ */
 
 .hero {
+  padding-top: 48px;
   padding-top: clamp(48px, 8vw, 84px);
 }
 
@@ -401,13 +405,15 @@ section {
 }
 
 .pass__main {
+  padding: 28px;
   padding: clamp(28px, 4vw, 44px);
 }
 
 .pass__top {
-  display: flex;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: flex-start;
+  grid-gap: 16px;
   gap: 16px;
   margin-bottom: 28px;
 }
@@ -437,6 +443,7 @@ section {
 .pass__name {
   font-family: var(--font-display);
   font-weight: 700;
+  font-size: 32px;
   font-size: clamp(32px, 5.4vw, 54px);
   line-height: 1.02;
   margin: 0 0 10px;
@@ -473,12 +480,12 @@ section {
 .pass__quick-proof {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin: 0 0 22px;
+  margin: -8px 0 22px -8px;
 }
 
 .pass__quick-proof span {
   display: inline-flex;
+  margin: 8px 0 0 8px;
   align-items: center;
   padding: 5px 10px;
   border-radius: 999px;
@@ -494,6 +501,7 @@ section {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(20px, 0.55fr) minmax(0, 1fr);
   align-items: center;
+  grid-gap: 14px;
   gap: 14px;
   border-top: 1px dashed var(--paper-line);
   border-bottom: 1px dashed var(--paper-line);
@@ -545,7 +553,7 @@ section {
 .pass__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  margin: -12px 0 0 -12px;
 }
 
 .btn {
@@ -558,7 +566,7 @@ section {
   font-weight: 600;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  margin: 12px 0 0 12px;
   border: 1px solid transparent;
   transition: transform 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
 }
@@ -623,7 +631,8 @@ section {
 
 .pass__photo img {
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
   object-fit: cover;
   display: block;
 }
@@ -708,7 +717,9 @@ section {
      stub row below alongside seat info and the barcode. */
   .pass__intro {
     display: grid;
+    grid-template-columns: minmax(0, 1fr) 88px;
     grid-template-columns: minmax(0, 1fr) clamp(64px, 24vw, 104px);
+    grid-gap: 16px;
     gap: 16px;
     align-items: start;
   }
@@ -720,6 +731,7 @@ section {
   .pass__role { margin-bottom: 8px; }
 
   .pass__name {
+    font-size: 24px;
     font-size: clamp(1.45rem, 5.8vw, 2.125rem);
     line-height: 1.1;
   }
@@ -757,7 +769,6 @@ section {
     border-top: 1px dashed var(--paper-line);
     flex-direction: column;
     align-items: stretch;
-    gap: 0;
     padding: 16px 18px 18px;
   }
 
@@ -774,6 +785,7 @@ section {
 
   .pass__route {
     grid-template-columns: minmax(0, auto) minmax(0, 1fr);
+    grid-gap: 6px 12px;
     gap: 6px 12px;
     padding: 14px 0;
   }
@@ -803,6 +815,7 @@ section {
 .board__head {
   display: grid;
   grid-template-columns: 88px minmax(0, 2fr) minmax(110px, 1fr) minmax(126px, 1fr) minmax(110px, 0.9fr);
+  grid-gap: 16px 24px;
   gap: 16px 24px;
   padding: 0 22px 12px;
   font-family: var(--font-mono);
@@ -826,6 +839,7 @@ section {
     "code summary location dates status"
     "code org org org org"
     ". bullets bullets bullets bullets";
+  grid-gap: 16px 24px;
   gap: 16px 24px;
   align-items: start;
   padding: 22px;
@@ -917,7 +931,6 @@ section {
   grid-area: status;
   display: inline-flex;
   align-items: center;
-  gap: 7px;
   font-family: var(--font-mono);
   font-size: 11.5px;
   letter-spacing: 0.06em;
@@ -935,6 +948,7 @@ section {
 }
 
 .board__dot {
+  margin-right: 7px;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -997,18 +1011,17 @@ section {
   }
 
   .board__list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-gap: 16px;
+    gap: 16px;
   }
 
   /* Rows become self-contained cards instead of dense grid lines — a
      header (code chip + title/org), a row of wrapping meta pills, then
      the bullets or flight log. */
   .board__row {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+    display: block;
     padding: 16px;
     border: 1px solid var(--ink-line);
     border-radius: 14px;
@@ -1039,18 +1052,22 @@ section {
   }
 
   .board__header {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    grid-gap: 16px;
+    gap: 16px;
   }
 
   .board__code {
+    grid-area: auto;
     min-width: 52px;
     height: 34px;
     padding: 0 8px;
   }
 
   .board__summary {
+    grid-area: auto;
     min-width: 0;
     flex: 1;
   }
@@ -1073,7 +1090,7 @@ section {
   .board__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    margin: -6px 0 0 -6px;
   }
 
   .board__location,
@@ -1154,7 +1171,6 @@ section {
 .rank {
   display: inline-flex;
   flex-direction: column;
-  gap: 2px;
   width: 20px;
   flex-shrink: 0;
 }
@@ -1181,6 +1197,7 @@ section {
 .flightlog__leg {
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
+  grid-gap: 4px 16px;
   gap: 4px 16px;
 }
 
@@ -1232,7 +1249,7 @@ section {
 .flightlog__head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  margin: -8px 0 0 -8px;
   flex-wrap: wrap;
 }
 
@@ -1269,7 +1286,6 @@ section {
 .flightlog__milestone {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
   margin-top: 12px;
   font-family: var(--font-mono);
   font-size: 10.5px;
@@ -1285,12 +1301,14 @@ section {
 
 .flightlog__milestone-icon {
   font-size: 9px;
+  margin-right: 5px;
   transform: translateY(-1px);
 }
 
 @media (max-width: 960px) {
   .flightlog__leg {
     grid-template-columns: 16px minmax(0, 1fr);
+    grid-gap: 4px 12px;
     gap: 4px 12px;
   }
 }
@@ -1315,11 +1333,12 @@ section {
 .skills__grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 22px;
+  margin: -11px;
 }
 
 .skills__group {
   flex: 1 1 230px;
+  margin: 11px;
   background: var(--ink-800);
   border: 1px solid var(--ink-line);
   border-radius: 12px;
@@ -1338,10 +1357,11 @@ section {
 .skills__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  margin: -8px 0 0 -8px;
 }
 
 .skills__tag {
+  margin: 8px 0 0 8px;
   font-family: var(--font-mono);
   font-size: 12.5px;
   color: #ccd2dd;
@@ -1353,11 +1373,13 @@ section {
 
 @media (max-width: 700px) {
   .skills__grid {
-    gap: 12px;
+    margin: -7px;
   }
 
   .skills__group {
-    flex-basis: min(100%, 230px);
+    margin: 7px;
+    flex-basis: 230px;
+    padding: 16px;
     padding: clamp(12px, 4vw, 20px);
   }
 }
@@ -1368,7 +1390,9 @@ section {
 
 .stub-grid {
   display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  grid-gap: 20px;
   gap: 20px;
 }
 
@@ -1415,14 +1439,16 @@ section {
    ============================================================ */
 
 .pubs {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-gap: 16px;
   gap: 16px;
 }
 
 .pub {
   display: grid;
   grid-template-columns: 70px minmax(0, 1fr);
+  grid-gap: 20px;
   gap: 20px;
   padding: 22px;
   background: var(--ink-800);
@@ -1503,7 +1529,7 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  margin: -8px 0 0 -8px;
 }
 
 .pub__status {
@@ -1545,6 +1571,7 @@ section {
 @media (max-width: 600px) {
   .pub {
     grid-template-columns: 1fr;
+    grid-gap: 8px;
     gap: 8px;
   }
 }
@@ -1555,9 +1582,7 @@ section {
         align-items: flex-start;
     }
 
-    .pub__status {
-        margin-top: .5rem;
-    }
+
   }
 
 /* ============================================================
@@ -1567,13 +1592,15 @@ section {
 .projects-layout {
   display: grid;
   grid-template-columns: 88px minmax(0, 1fr);
+  grid-gap: 24px;
   gap: 24px;
   align-items: start;
 }
 
 .projects-rail {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 64px;
+  grid-gap: 14px;
   gap: 14px;
 }
 
@@ -1646,8 +1673,10 @@ section {
 }
 
 .project-detail__header {
-  display: flex;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
   align-items: center;
+  grid-gap: 16px;
   gap: 16px;
   margin-bottom: 20px;
 }
@@ -1682,7 +1711,6 @@ section {
 .project-detail__link {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
   margin-top: 22px;
   font-family: var(--font-mono);
   font-size: 12.5px;
@@ -1728,12 +1756,13 @@ section {
 @media (max-width: 700px) {
   .projects-layout {
     grid-template-columns: 1fr;
+    grid-gap: 20px;
     gap: 20px;
   }
 
   .projects-rail {
-    flex-direction: row;
-    flex-wrap: wrap;
+    grid-template-columns: repeat(auto-fill, 64px);
+    grid-gap: 10px;
     gap: 10px;
     padding: 3px;
   }
@@ -1748,6 +1777,7 @@ section {
   }
 
   .project-detail__header {
+    grid-gap: 14px;
     gap: 14px;
     margin-bottom: 16px;
   }
@@ -1776,6 +1806,7 @@ section {
 .contact__grid {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  grid-gap: 40px;
   gap: 40px;
 }
 
@@ -1847,9 +1878,9 @@ section {
   margin-top: 50px;
   padding-top: 20px;
   border-top: 1px solid var(--ink-line);
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-gap: 10px;
   gap: 10px;
   font-family: var(--font-mono);
   font-size: 11.5px;
@@ -1859,13 +1890,15 @@ section {
 @media (max-width: 700px) {
   .contact__grid {
     grid-template-columns: 1fr;
+    grid-gap: 30px;
     gap: 30px;
   }
 
   .contact__row {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
-    justify-content: space-between;
+    grid-gap: 12px;
     gap: 12px;
     min-height: 52px;
     padding: 0 16px;
@@ -1888,6 +1921,7 @@ section {
   .contact__social {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-gap: 8px;
     gap: 8px;
     margin-bottom: 0;
   }
@@ -1924,29 +1958,27 @@ section {
 
 @media (max-width: 760px) {
   html {
-    scroll-padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
   }
 
   body {
-    padding-bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(70px + env(safe-area-inset-bottom, 0px));
   }
 
   .mobile-cta {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-gap: 10px;
     gap: 10px;
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
     z-index: 70;
-    padding: 12px max(12px, env(safe-area-inset-right, 0px)) calc(14px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
-    backdrop-filter: blur(14px);
-    background: linear-gradient(
-      180deg,
-      rgba(10, 14, 22, 0) 0%,
-      rgba(10, 14, 22, 0.92) 38%
-    );
+    padding: 8px 12px 10px;
+    padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+    border-top: 1px solid var(--ink-line);
+    background: var(--ink-900);
   }
 
   .mobile-cta__btn {
@@ -1990,7 +2022,7 @@ section {
 .nav__flight-value { font-variant-numeric: tabular-nums; }
 .nav__links { flex-shrink: 0; }
 .nav__mark, .nav__utility { flex-shrink: 0; }
-.pass__seat-row { gap: 8px; flex-wrap: wrap; }
+.pass__seat-row { flex-wrap: wrap; }
 .pass__seat-row span:last-child { text-align: right; }
 .pub__header { flex-wrap: wrap; }
 .projects-rail__item { flex-shrink: 0; }
@@ -2011,8 +2043,8 @@ section {
 @media (max-width: 360px) {
   .nav__panel-links { grid-template-columns: minmax(0, 1fr); }
   .pass__main { padding: 16px 12px; }
-  .pass__intro { gap: 10px; }
-  .pass__top { flex-wrap: wrap; gap: 8px; }
+  .pass__intro { grid-gap: 10px; gap: 10px; }
+  .pass__top { grid-template-columns: minmax(0, 1fr); grid-gap: 8px; gap: 8px; }
   .pass__pnr { text-align: left; }
   .pass__eyebrow { max-width: none; }
   .pass__route { grid-template-columns: minmax(0, 1fr); }
@@ -2037,4 +2069,41 @@ section {
 }
 @media (min-width: 721px) {
   .pass__stub { min-height: 390px; }
+}
+
+/* Explicit spacing for Flexbox. Older Android browsers and Safari releases
+   support grid-gap but ignore flex-gap; margins work in both old and new engines. */
+.nav__links > li + li { margin-left: 12px; margin-left: clamp(12px, 1.6vw, 22px); }
+.nav__utility > a { margin-left: 10px; }
+.pass__seat-row > span + span { margin-left: 8px; }
+.rank__bar + .rank__bar { margin-top: 2px; }
+.flightlog__head > * { margin: 8px 0 0 8px; }
+.flightlog__role { min-width: 0; }
+.pub__header > * { margin: 8px 0 0 8px; }
+.pub__title { margin-bottom: 6px; }
+@media (max-width: 960px) {
+  .board__row > * + * { margin-top: 12px; }
+  .board__meta > span { margin: 6px 0 0 6px; max-width: calc(100% - 6px); }
+  .board__meta { margin-top: 6px; }
+  .board__row--promo:not(.board__row--current) { padding-left: 16px; }
+  .flightlog__content { padding-bottom: 20px; }
+  .flightlog__leg:last-child .flightlog__content { padding-bottom: 0; }
+}
+@media (max-width: 760px) {
+  section { padding: 36px 0; padding: clamp(32px, 9vw, 52px) 0; }
+  .hero { padding-top: 28px; padding-top: clamp(24px, 6vw, 40px); }
+  .section-sub { margin-bottom: 24px; }
+  .pass__route { margin-bottom: 0; }
+  .contact__bottom { margin-top: 28px; }
+}
+@media (max-width: 360px) {
+  .board__row--promo:not(.board__row--current) { padding-left: 12px; }
+  .board__header { grid-gap: 14px; gap: 14px; }
+}
+@media (max-height: 480px) and (max-width: 1100px) {
+  .pass__route { margin-bottom: 16px; }
+}
+
+@media (max-width: 320px) {
+  .stub-grid { grid-template-columns: minmax(0, 1fr); }
 }
