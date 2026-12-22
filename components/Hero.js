@@ -3,6 +3,7 @@ import experience from "../data/experience.json";
 import education from "../data/education.json";
 import MediaImage from "./MediaImage";
 import MediaLink from "./MediaLink";
+import BioShortcuts from "./BioShortcuts";
 
 export default function Hero() {
   const current = experience.find((e) => e.status === "current") ?? experience[0];
@@ -63,13 +64,16 @@ export default function Hero() {
               </div>
             </div>
 
-            <div className="pass__actions">
-              <a className="btn btn--primary" href={`mailto:${profile.email}`}>
-                Email Me
-              </a>
-              <MediaLink className="btn btn--ghost" href={profile.resumeFile} download>
-                Download Resume
-              </MediaLink>
+            <div className="pass__bottom">
+              <div className="pass__actions">
+                <a className="btn btn--primary" href={`mailto:${profile.email}`}>
+                  Email Me
+                </a>
+                <MediaLink className="btn btn--ghost" href={profile.resumeFile} download>
+                  Download Resume
+                </MediaLink>
+              </div>
+              <BioShortcuts />
             </div>
           </div>
 

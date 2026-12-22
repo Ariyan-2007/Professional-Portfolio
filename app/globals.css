@@ -2175,3 +2175,79 @@ section {
   .content-heading { margin-bottom: 24px; }
   .content-filters,.admin-fields,.admin-grid,.playlist-grid { grid-template-columns: minmax(0,1fr); }
 }
+
+/* Personal destinations on the boarding pass, independent of the mobile CTA. */
+.pass__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+.pass__shortcuts {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+.pass__shortcut + .pass__shortcut { margin-left: 10px; }
+.pass__shortcut {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  border: 1px solid var(--paper-line);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, .5);
+  color: var(--paper-text);
+  text-decoration: none;
+  transition: color .15s ease, background .15s ease, border-color .15s ease;
+}
+.pass__shortcut > svg { width: 29px; height: 29px; display: block; }
+.pass__shortcut:hover, .pass__shortcut:focus-visible {
+  background: var(--ink-900);
+  color: var(--amber);
+  border-color: var(--ink-900);
+}
+.pass__shortcut:focus { outline: 2px solid var(--amber-dim); outline-offset: 3px; }
+.pass__shortcut-tooltip {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  color: var(--paper);
+  background: var(--ink-900);
+  border-radius: 5px;
+  padding: 5px 9px;
+  font: 600 12px/1.4 var(--font-mono);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.pass__shortcut-tooltip::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -4px;
+  border: 4px solid transparent;
+  border-top-color: var(--ink-900);
+}
+.pass__shortcut:hover .pass__shortcut-tooltip,
+.pass__shortcut:focus .pass__shortcut-tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+.pass__shortcut .pass__shortcut-tooltip[data-dismissed="true"] {
+  visibility: hidden;
+  opacity: 0;
+}
+@media (max-width: 720px) {
+  .pass__bottom { margin-top: 14px; }
+  .pass__shortcuts { margin-left: 0; }
+  .pass__bottom > .pass__actions:not([hidden]) { margin-right: 10px; }
+}

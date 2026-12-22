@@ -13,7 +13,7 @@ const LINKS = [
 ];
 
 export default function Nav({ secondary = false }) {
-  const links = secondary ? [{ href: "/", label: "Portfolio" }, { href: "/blog", label: "Blog" }, { href: "/playlist", label: "Playlist" }, { href: "/#contact", label: "Contact" }] : [...LINKS.slice(0,-1), { href: "/blog", label: "Blog" }, { href: "/playlist", label: "Playlist" }, LINKS[LINKS.length - 1]];
+  const links = secondary ? [{ href: "/", label: "Portfolio" }, { href: "/#contact", label: "Contact" }] : LINKS;
   const contactHref = secondary ? "/#contact" : "#contact";
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);

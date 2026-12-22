@@ -25,6 +25,7 @@ async function checkSpacing(page, label) {
     const checks = [
       [".nav__mark", 8],
       [".pass__quick-proof", 6],
+      [".pass__shortcuts", 8],
       [".skills__grid", 10],
       [".skills__tags", 6],
       [".pubs", 12],
@@ -88,6 +89,11 @@ try {
   await page.goto(baseURL);
   await page.evaluate(() => document.fonts.ready);
   await page.locator(".nav__flight-value").waitFor({ state: "attached" });
+  assert.equal(await page.locator(".nav a[href='/blog'], .nav a[href='/playlist']").count(), 0, "Personal links must stay out of navigation");
+  const shortcuts = page.locator(".pass__shortcuts a");
+  assert.equal(await shortcuts.count(), 2);
+  assert.equal(await shortcuts.nth(0).getAttribute("href"), "/blog");
+  assert.equal(await shortcuts.nth(1).getAttribute("href"), "/playlist");
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => {
@@ -97,6 +103,11 @@ try {
       }
     });
     await checkOverflow(page, `${width}px`);
+    for (const shortcut of await shortcuts.all()) {
+      assert(await shortcut.isVisible(), `Personal shortcut missing at ${width}px`);
+      const box = await shortcut.boundingBox();
+      assert(box.width >= 44 && box.height >= 44, "Personal shortcut must be tap-sized");
+    }
     await checkSpacing(page, `${width}px modern spacing`);
     await disableFlexGap(page);
     await checkOverflow(page, `${width}px without Flexbox gap`);
@@ -120,7 +131,23 @@ try {
     await page.locator("#nav-panel").waitFor({ state: "hidden" });
     assert.equal(new URL(page.url()).hash, "#publications");
   }
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await shortcuts.nth(0).hover();
+  assert(await shortcuts.nth(0).locator(".pass__shortcut-tooltip").isVisible(), "Blog hover tooltip");
+  await shortcuts.nth(0).focus();
+  await page.keyboard.press("Escape");
+  assert(!(await shortcuts.nth(0).locator(".pass__shortcut-tooltip").isVisible()), "Escape dismisses tooltip");
+  await shortcuts.nth(1).focus();
+  assert(await shortcuts.nth(1).locator(".pass__shortcut-tooltip").isVisible(), "Playlist keyboard tooltip");
   await page.setViewportSize({ width: 390, height: 844 });
+  await shortcuts.nth(0).click();
+  await page.waitForURL("**/blog");
+  assert.equal(await page.locator(".nav a[href='/blog'], .nav a[href='/playlist']").count(),0);
+  await page.goto(baseURL);
+  await page.locator(".pass__shortcuts a[href='/playlist']").click();
+  await page.waitForURL("**/playlist");
+  assert.equal(await page.locator(".nav a[href='/blog'], .nav a[href='/playlist']").count(),0);
+  await page.goto(baseURL);
   await page.locator(".pass__photo img").evaluate(image => image.decode());
   const tabs = page.getByRole("tab");
   await tabs.first().focus();
