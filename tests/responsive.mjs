@@ -96,14 +96,6 @@ try {
   assert.equal(await shortcuts.count(), 2);
   assert.equal(await shortcuts.nth(0).getAttribute("href"), "/blog");
   assert.equal(await shortcuts.nth(1).getAttribute("href"), "/playlist");
-  const barcode = page.getByRole("link", { name: "Instagram (opens in a new tab)", exact: true });
-  const instagram = "https://www.instagram.com/ariyan_t_survivor/";
-  assert.equal(await barcode.getAttribute("href"), instagram);
-  assert.equal(await barcode.getAttribute("target"), "_blank");
-  assert.equal(await barcode.getAttribute("title"), "Instagram");
-  const qrImage = barcode.locator("img");
-  await qrImage.evaluate(img => img.decode());
-  assert.equal(await qrImage.getAttribute("src"), "/images/instagram-qr.svg");
   for (const width of widths) {
     await page.setViewportSize({ width, height: 900 });
     await page.evaluate(() => {
@@ -118,12 +110,6 @@ try {
       const box = await shortcut.boundingBox();
       assert(box.width >= 44 && box.height >= 44, "Personal shortcut must be tap-sized");
     }
-    assert(await barcode.isVisible(), `Instagram barcode missing at ${width}px`);
-    const barcodeBox = await barcode.boundingBox();
-    assert(barcodeBox.width >= 44 && barcodeBox.height >= 44, "Instagram barcode must be tap-sized");
-    const qrBox = await qrImage.boundingBox();
-    assert(qrBox.width >= 120 && qrBox.height >= 120, "Instagram QR must be large enough to scan");
-    assert(Math.abs(qrBox.width - qrBox.height) <= 1, "QR image must be square");
     await checkSpacing(page, `${width}px modern spacing`);
     await disableFlexGap(page);
     await checkOverflow(page, `${width}px without Flexbox gap`);
@@ -153,16 +139,6 @@ try {
     await page.locator("#nav-panel").waitFor({ state: "hidden" });
     assert.equal(new URL(page.url()).hash, "#publications");
   }
-  await page.context().route(instagram, route => route.fulfill({ status: 200, contentType: "text/html", body: "Instagram destination test" }));
-  for (const width of [390, 1280]) {
-    await page.setViewportSize({ width, height: 900 });
-    await barcode.scrollIntoViewIfNeeded();
-    const [popup] = await Promise.all([page.waitForEvent("popup"), barcode.click()]);
-    await popup.waitForLoadState();
-    assert.equal(popup.url(), instagram);
-    await popup.close();
-  }
-  await page.context().unroute(instagram);
   await page.setViewportSize({ width: 1280, height: 900 });
   await shortcuts.nth(0).hover();
   assert(await shortcuts.nth(0).locator(".pass__shortcut-tooltip").isVisible(), "Blog hover tooltip");
